@@ -1,105 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ParkRail design system — palette: #EAEFEF, #BFC9D1, #25343F, #FF9B51 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 192 17% 92%;          /* #EAEFEF */
+    --foreground: 207 26% 18%;          /* #25343F */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 207 26% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 207 26% 18%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 207 26% 18%;             /* #25343F */
+    --primary-foreground: 192 17% 96%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 207 16% 80%;           /* #BFC9D1 */
+    --secondary-foreground: 207 26% 18%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 207 17% 88%;
+    --muted-foreground: 207 14% 38%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 23 100% 65%;              /* #FF9B51 */
+    --accent-foreground: 207 26% 18%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --success: 152 55% 42%;
+    --warning: 38 95% 55%;
 
-    --radius: 0.5rem;
+    --border: 207 16% 82%;
+    --input: 207 16% 86%;
+    --ring: 23 100% 65%;
 
-    --sidebar-background: 0 0% 98%;
+    --radius: 0.875rem;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --shadow-card: 0 2px 12px -4px hsl(207 26% 18% / 0.08), 0 1px 3px -1px hsl(207 26% 18% / 0.06);
+    --shadow-elevated: 0 12px 32px -12px hsl(207 26% 18% / 0.18);
+    --gradient-accent: linear-gradient(135deg, hsl(23 100% 65%), hsl(18 95% 58%));
+    --gradient-primary: linear-gradient(135deg, hsl(207 26% 18%), hsl(207 26% 26%));
 
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 207 26% 18%;
+    --sidebar-primary: 207 26% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 192 17% 92%;
+    --sidebar-accent-foreground: 207 26% 18%;
+    --sidebar-border: 207 16% 86%;
+    --sidebar-ring: 23 100% 65%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 207 26% 12%;
+    --foreground: 192 17% 92%;
+    --card: 207 26% 16%;
+    --card-foreground: 192 17% 92%;
+    --popover: 207 26% 16%;
+    --popover-foreground: 192 17% 92%;
+    --primary: 192 17% 92%;
+    --primary-foreground: 207 26% 18%;
+    --secondary: 207 20% 22%;
+    --secondary-foreground: 192 17% 92%;
+    --muted: 207 20% 20%;
+    --muted-foreground: 207 14% 65%;
+    --accent: 23 100% 65%;
+    --accent-foreground: 207 26% 18%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 207 20% 24%;
+    --input: 207 20% 22%;
+    --ring: 23 100% 65%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
   }
+  h1, h2, h3, h4 { font-family: 'Sora', 'Inter', sans-serif; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .pr-card { @apply bg-card rounded-2xl border border-border/60; box-shadow: var(--shadow-card); }
+  .pr-card-elevated { @apply bg-card rounded-2xl border border-border/60; box-shadow: var(--shadow-elevated); }
+  .pr-chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium bg-muted text-muted-foreground; }
+  .pr-chip-accent { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold bg-accent/15 text-accent-foreground; }
+  .pr-gradient-accent { background: var(--gradient-accent); }
+  .pr-gradient-primary { background: var(--gradient-primary); }
 }
