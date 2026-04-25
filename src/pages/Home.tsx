@@ -40,6 +40,10 @@ export default function Home() {
 
   const greeting = profile?.full_name?.split(" ")[0] ?? user?.email?.split("@")[0] ?? "there";
 
+  // Role-based redirect: admins → /admin, staff → /staff
+  if (isAdmin) return <Navigate to="/admin" replace />;
+  if (isStaff) return <Navigate to="/staff" replace />;
+
   return (
     <div className="container py-6 md:py-10 max-w-5xl">
       <header className="flex items-center justify-between">
