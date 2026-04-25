@@ -5,12 +5,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { Train, Loader2 } from "lucide-react";
 
+const roleHome = (roles: string[]) =>
+  roles.includes("admin") ? "/admin" : roles.includes("staff") ? "/staff" : "/";
+
 export default function Auth() {
-  const { user, loading } = useAuth();
+  const { user, loading, roles } = useAuth();
   const nav = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -19,7 +23,7 @@ export default function Auth() {
   const [busy, setBusy] = useState(false);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin text-accent" /></div>;
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={roleHome(roles)} replace />;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,18 +41,20 @@ export default function Auth() {
         if (error) throw error;
         toast.success("Signed in");
       }
-      nav("/");
+      // AuthProvider will load roles; navigate to root and let role redirect take over
+      nav("/", { replace: true });
     } catch (err: any) {
       toast.error(err.message ?? "Authentication failed");
     } finally { setBusy(false); }
   };
 
   const google = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin },
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
     });
-    if (error) toast.error(error.message);
+    if (result.error) { toast.error(result.error.message ?? "Google sign-in failed"); return; }
+    if (result.redirected) return;
+    nav("/", { replace: true });
   };
 
   return (
