@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { VEHICLE_TYPES, SEED_LOCATION_ID, formatINR } from "@/lib/parkrail";
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, ArrowRight, Train, Bell } from "lucide-react";
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, isAdmin, isStaff } = useAuth();
   const [location, setLocation] = useState<any>(null);
   const [pricing, setPricing] = useState<any[]>([]);
   const [availability, setAvailability] = useState<Record<string, { available: number; total: number }>>({});
